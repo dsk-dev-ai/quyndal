@@ -1,0 +1,67 @@
+id,layer,component,upstream,license_spdx,license_confidence,maintenance,integration,test_criteria,priority,status
+K-01,2,Linux kernel,kernel.org,GPL-2.0-only,H,active,Debian kernel pkg then source build,Boots ref HW; required drivers; suspend/resume,P0,verify
+K-02,2,linux-firmware,git.kernel.org/.../linux-firmware,"mixed (GPL + redistrib. proprietary)",H,active,Package,Wi-Fi/GPU firmware loads,P0,verify
+K-03,2,Intel i915/xe DRM,in-kernel,GPL-2.0-only,H,active,Kernel config/module,UHD 620 modeset + GL/Vulkan,P0,verify
+K-04,2,amdgpu DRM,in-kernel,GPL-2.0 / MIT,H,active,Kernel config/module,dGPU test box display + Vulkan,P1,eval
+K-05,2,NVIDIA driver,nvidia.com,proprietary,H,active,nvidia .run / DKMS (opt-in),dGPU test; license/distribution check,P2,eval
+K-06,2,PipeWire,gitlab.freedesktop.org/pipewire,MIT,H,active,Package + user session,Audio playback/record; low-latency,P0,verify
+K-07,2,ALSA,alsa-project.org,LGPL-2.1-or-later,H,active,Package,Device enum; hw mixing,P0,verify
+K-08,2,Networking stack,NetworkManager / systemd,LGPL-2.1-or-later,H,active,system service,DHCP/Wi-Fi/DNS,P0,verify
+K-09,2,BlueZ,bluez.org,LGPL-2.1-or-later,H,active,system service,Pair/use BT peripheral,P1,verify
+K-10,2,CPU microcode,intel-microcode / amd64-microcode,proprietary redistrib.,H,active,Early boot update,Microcode revision applied,P1,verify
+K-11,2,zram / zswap,in-kernel,GPL-2.0-only,H,active,Kernel config,Memory-pressure test on low-RAM box,P1,verify
+S-01,3,Debian minimal base,debian.org,DFSG-free (mixed),H,active,debootstrap / live-build,Minimal rootfs boots; no stray services,P0,verify
+S-02,3,systemd,github.com/systemd/systemd,LGPL-2.1-or-later,H,active,Base init,Boot/units/journald,P0,verify
+S-03,3,AppArmor,gitlab.com/apparmor/apparmor,GPL-2.0-only,H,active,Kernel + profiles,Confined app blocked outside profile,P1,verify
+S-04,3,nftables,netfilter.org,GPL-2.0-only,H,active,Base + default ruleset,Default-deny inbound; allow established,P0,verify
+S-05,3,Flatpak,github.com/flatpak/flatpak,LGPL-2.1-or-later,H,active,Base + remote,Install/run sandboxed app,P1,verify
+S-06,3,APT / secure updates,debian.org,GPL-2.0-or-later,H,active,Base,Signed repo update; no downgrade,P0,verify
+S-07,3,util-linux / e2fsprogs,kernel.org / e2fsprogs,GPL-2.0 / GPL-2.0-or-later,H,active,Base,Partition/mkfs/fsck flow,P0,verify
+S-08,3,iproute2,kernel.org,GPL-2.0-only,H,active,Base,ip link/route config,P0,verify
+S-09,3,wpa_supplicant,w1.fi,BSD-3-Clause,H,active,Net service,WPA2/WPA3 association,P0,verify
+S-10,3,polkit / sudo,freedesktop / sudo.ws,LGPL-2.1 / ISC,H,active,Base,Privilege prompts; least privilege,P0,verify
+S-11,3,Snapper / Timeshift,github.com/openSUSE/snapper,GPL-2.0-or-later,H,active,Recovery layer,Snapshot + rollback,P2,eval
+S-12,3,earlyoom / systemd-oomd,github.com/rfjakob/earlyoom,GPL-2.0 / LGPL-2.1,H,active,Base service,OOM pressure no hard lockup,P1,eval
+D-01,4,Mesa,gitlab.freedesktop.org/mesa/mesa,MIT,H,active,Package,GL + Vulkan on UHD 620 (ANV),P0,verify
+D-02,4,X.Org Server,x.org,MIT,H,maintained (legacy),Session (initial),X11 session starts; DRI works,P0,verify
+D-03,4,XFCE,xfce.org,GPL-2.0+ / LGPL-2.1+ / BSD-2,H,active,Desktop prototype,Full desktop usable,P0,verify
+D-04,4,Wayland + compositor,wayland.freedesktop.org,MIT,H,active,Session (evaluation),Evaluate vs X11 for gaming overlay,P2,eval
+D-05,4,GTK (3/4),gitlab.gnome.org/GNOME/gtk,LGPL-2.1-or-later,H,active,Shell toolkit,Custom shell widgets render,P0,verify
+D-06,4,Qt (alt shell toolkit),qt.io,LGPL-3.0 / GPL,M,active,Evaluation,Compare dev velocity vs GTK,P2,eval
+D-07,4,Fonts (Noto/DejaVu),fonts.google / dejavu,OFL-1.1 / Bitstream-Vera,H,active,Package,UI text; CJK coverage,P0,verify
+D-08,4,xfwm4 / compositing,xfce.org,GPL-2.0-or-later,H,active,Desktop,Tearing test; compositor toggle,P0,verify
+D-09,4,Display manager (LightDM),freedesktop LightDM,GPL-3.0-or-later,H,active,Base,Graphical login to session,P0,verify
+D-10,4,Custom desktop shell,this project,TBD,.,orig,Original code,Windows-like Start/taskbar/explorer/settings/taskmgr,P1,orig
+A-01,5,Wine,gitlab.winehq.org/wine/wine,LGPL-2.1-or-later,H,active,Package / per-app prefix,Defined Windows apps run; regression list,P1,verify
+A-02,5,Proton,github.com/ValveSoftware/Proton,"mixed (LGPL-2.1 + MIT + BSD + Valve)",M,active,Steam runtime / standalone,Steam titles per tested list,P1,verify
+A-03,5,DXVK,github.com/doitsujin/dxvk,Zlib,H,active,Wine/Proton DLL override,D3D9/10/11 to Vulkan correctness,P1,verify
+A-04,5,VKD3D-Proton,github.com/HansKristian-Work/vkd3d-proton,LGPL-2.1-or-later,H,active,Proton,D3D12 title boots + renders,P1,verify
+A-05,5,Vulkan Loader,github.com/KhronosGroup/Vulkan-Loader,Apache-2.0,H,active,Runtime dep,vulkaninfo shows ICDs,P0,verify
+A-06,5,Mesa Vulkan ICDs (ANV/RADV),Mesa,MIT,H,active,Mesa package,Correct device enumeration,P0,verify
+A-07,5,Firefox,mozilla.org,MPL-2.0,H,active,Package / Flatpak,Browsing + video + updates,P0,verify
+A-08,5,Chromium,chromium.org,BSD-3-Clause (+others),M,active,Evaluation,Compare GPU/VA-API behavior,P2,eval
+A-09,5,Steam (client),Valve,proprietary,H,active,Optional install,Store/launch flow; license review,P2,eval
+P-01,6,Hardware detection service,orig (hwloc / lshw),BSD-3 / GPL-2.0 + orig TBD,H,orig,systemd service + API,Correct CPU/GPU/RAM/topo report,P1,orig
+P-02,6,Monitoring agent,orig (lm-sensors / psutil),LGPL-2.1+/GPL-2 + orig,H,orig,Daemon + DBus,CPU/GPU/RAM/temp/power telemetry,P1,orig
+P-03,6,Performance profile manager,orig,TBD,.,orig,Daemon + GUI,Profiles apply/revert deterministically,P1,orig
+P-04,6,Tuning safety guard,orig,TBD,.,orig,Wraps all tuning,Unsafe setting refused; auto-rollback,P1,orig
+P-05,6,Benchmark harness,orig,TBD,.,orig,CLI,Produces spec section 6 metrics reproducibly,P1,orig
+G-01,7,GameMode,github.com/FeralInteractive/gamemode,BSD-3-Clause,H,active,Package + hooks,Profile engages per game; CPU gov/perf,P1,verify
+G-02,7,Gamescope,github.com/ValveSoftware/gamescope,BSD-2-Clause,M,active,Optional wrapper,Nested session; scaling/VRR behavior,P2,eval
+G-03,7,MangoHud,github.com/flightlessmango/MangoHud,MIT,H,active,Vulkan layer,FPS/frame-time overlay correct,P1,verify
+G-04,7,vkBasalt,github.com/DadSchoorse/vkBasalt,Zlib,H,active,Eval,Post-process layer loads,P2,eval
+G-05,7,Gamescope/VRR + FSR tooling,various,varies,M,active,Eval,Frame pacing measurements,P2,eval
+AI-01,8,llama.cpp,github.com/ggml-org/llama.cpp,MIT,H,very active,Package / build,Tokens/s + TTFT measured vs baseline,P1,verify
+AI-02,8,GGUF tooling,llama.cpp,MIT,H,very active,CLI,Quantize/load GGUF models,P1,verify
+AI-03,8,Vulkan compute backend,llama.cpp,MIT,H,active,Build flag,GPU path vs CPU path benchmarked,P1,verify
+AI-04,8,OpenVINO,github.com/openvinotoolkit/openvino,Apache-2.0,H,active,Eval,Compare tokens/s on Intel iGPU,P2,eval
+AI-05,8,oneAPI DPC++ / SYCL,github.com/intel/llvm,Apache-2.0 WITH LLVM-exception,M,active,Eval,SYCL backend build + benchmark,P2,eval
+AI-06,8,CUDA backend,NVIDIA,proprietary,H,active,Eval (dGPU box),tokens/s on CUDA; distribution terms,P2,eval
+AI-07,8,ROCm / HIP backend,github.com/ROCm,MIT (mostly),M,active,Eval (AMD dGPU),tokens/s on ROCm,P2,eval
+AI-08,8,Custom AI perf manager,this project,TBD,.,orig,Original daemon + UI,Selects backend by measured perf,P1,orig
+B-01,deploy,Debian live-build,salsa.debian.org/live-team/live-build,GPL-3.0-or-later,H,active,Build pipeline,Reproducible ISO from config,P0,verify
+B-02,deploy,GRUB,git.savannah.gnu.org/grub.git,GPL-3.0-or-later,H,active,Bootloader,BIOS + UEFI boot on ref HW,P0,verify
+B-03,deploy,xorriso,GNU,GPL-3.0-or-later,H,active,ISO assembly,Valid hybrid ISO,P0,verify
+B-04,deploy,squashfs-tools,kernel.org,GPL-2.0-or-later,H,active,Live rootfs,Squashfs mounts; read-only live boot,P0,verify
+B-05,deploy,Calamares installer,github.com/calamares/calamares,GPL-3.0-or-later,H,active,Installer,GUI install to bootable disk,P1,eval
+B-06,deploy,Secure Boot tooling,gnu / rhboot,GPL-3.0 / BSD,M,active,Eval,Secure Boot chain investigation,P2,eval

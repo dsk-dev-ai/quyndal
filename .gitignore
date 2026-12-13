@@ -1,0 +1,24 @@
+# Build / ISO output
+/build/
+/out/
+/iso/
+*.iso
+*.img
+*.squashfs
+
+# Debian live-build work dirs
+/config/
+auto/
+binary/
+cache/
+chroot/
+live-build/
+
+# Local caches & temp
+.cache/
+tmp/
+*.log
+
+# Editor / OS
+*.swp
+.DS_Store
