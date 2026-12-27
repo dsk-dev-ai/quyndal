@@ -1,0 +1,11 @@
+# Quyndal desktop prototype: X11-first XFCE (per docs/02-build-plan.md decision).
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfwm4
+xfdesktop4
+xfce4-panel
+thunar
+xfce4-terminal
+fonts-noto-core
+fonts-dejavu-core

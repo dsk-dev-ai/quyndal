@@ -1,0 +1,21 @@
+#!/bin/sh
+# Quyndal workload-mode switcher. Moves the system between mode targets, which
+# pull in their cgroup v2 slice and conflict out the other modes.
+set -e
+usage() { echo "usage: quyndal-profile {desktop|gaming|ai|developer|status}" >&2; }
+[ $# -eq 1 ] || { usage; exit 2; }
+
+case "$1" in
+  status)
+    for m in desktop gaming ai developer; do
+      state=$(systemctl is-active "quyndal-$m.target" 2>/dev/null || true)
+      printf '  %-10s %s\n' "$m" "${state:-inactive}"
+    done
+    ;;
+  desktop|gaming|ai|developer)
+    systemctl isolate "quyndal-$1.target"
+    command -v logger >/dev/null 2>&1 && logger -t quyndal-profile "mode -> $1"
+    echo "Quyndal mode: $1"
+    ;;
+  *) usage; exit 2 ;;
+esac

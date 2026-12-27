@@ -1,0 +1,5 @@
+[Unit]
+Description=Quyndal Developer workload slice
+
+[Slice]
+CPUWeight=100

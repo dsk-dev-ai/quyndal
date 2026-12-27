@@ -1,0 +1,26 @@
+#!/bin/sh
+# Quyndal firstboot: fetch the optional app layer (browser + Flatpak).
+# Idempotent and network-safe: if offline, log and exit 0 so the desktop starts.
+set -e
+MARK=/var/lib/quyndal/firstboot.done
+mkdir -p "${MARK%/*}"
+[ -e "$MARK" ] && exit 0
+
+log() { echo "[quyndal-firstboot] $*" | systemd-cat -t quyndal-firstboot 2>/dev/null || echo "[quyndal-firstboot] $*"; }
+
+if ! getent hosts deb.debian.org >/dev/null 2>&1; then
+  log "no network; deferring optional app fetch"
+  exit 0
+fi
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq || { log "apt update failed; will retry"; exit 0; }
+apt-get install -y --no-install-recommends firefox-esr flatpak || log "app fetch failed"
+
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+touch "$MARK"
+log "firstboot complete"
+exit 0

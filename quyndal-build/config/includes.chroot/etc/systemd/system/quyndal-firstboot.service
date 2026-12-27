@@ -1,0 +1,13 @@
+[Unit]
+Description=Quyndal firstboot optional app fetch
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/quyndal/firstboot.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/quyndal-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

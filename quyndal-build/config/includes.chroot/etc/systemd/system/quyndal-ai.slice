@@ -1,0 +1,6 @@
+[Unit]
+Description=Quyndal AI workload slice
+
+[Slice]
+CPUWeight=150
+MemoryHigh=95%

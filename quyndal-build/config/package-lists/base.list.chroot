@@ -1,0 +1,48 @@
+# Quyndal baked base: minimal but modern; drivers/security retained.
+# Rule: only packages needed to boot, render, play audio, network, and stay secure.
+
+# Kernel + firmware + microcode
+linux-image-amd64
+linux-headers-amd64
+firmware-linux
+firmware-iwlwifi
+firmware-misc-nonfree
+intel-microcode
+
+# Init / core system
+systemd
+systemd-sysv
+dbus
+util-linux
+e2fsprogs
+iproute2
+ca-certificates
+
+# Networking (wait-online is masked by the minimize hook)
+network-manager
+wpasupplicant
+
+# Audio
+pipewire
+pipewire-pulse
+wireplumber
+alsa-utils
+
+# Graphics + X11 (i915 modeset; Mesa ANV for Vulkan)
+xserver-xorg
+mesa-utils
+libgl1-mesa-dri
+mesa-vulkan-drivers
+vulkan-tools
+libva2
+vainfo
+i965-va-driver
+
+# Memory / power management
+systemd-zram-generator
+power-profiles-daemon
+
+# Security
+nftables
+polkitd
+sudo

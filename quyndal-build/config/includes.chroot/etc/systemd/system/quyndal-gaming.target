@@ -1,0 +1,6 @@
+[Unit]
+Description=Quyndal Gaming Mode
+Requires=quyndal-gaming.slice
+After=quyndal-gaming.slice
+Conflicts=quyndal-ai.target quyndal-developer.target
+AllowIsolate=yes

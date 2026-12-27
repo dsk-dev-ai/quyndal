@@ -1,0 +1,6 @@
+[Unit]
+Description=Quyndal Gaming workload slice
+
+[Slice]
+CPUWeight=200
+MemoryHigh=90%

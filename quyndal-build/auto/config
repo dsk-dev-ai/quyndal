@@ -1,0 +1,16 @@
+#!/bin/sh
+# Quyndal live-build configuration. Invoked by `lb config`.
+# Pinned to Debian trixie (6.12 LTS kernel) per docs/02-build-plan.md.
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --binary-images iso-hybrid \
+  --debian-installer none \
+  --archive-areas "main contrib non-free-firmware" \
+  --bootappend-live "boot=live components quiet" \
+  --firmware-chroot false \
+  --bootloader grub-efi \
+  --chroot-filesystem squashfs \
+  --compression xz \
+  "$@"

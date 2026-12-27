@@ -1,0 +1,82 @@
+Quyndal resource probe
+  time:        20261213T143424Z
+  host:        dsk (Ubuntu 24.04.5 LTS, kernel 7.0.0-43-generic)
+  cpu:         Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz  (8 threads)
+  sample:      3s
+
+MEMORY (MB unless noted)
+  MemTotal:      15828.8
+  MemFree:       1189.6
+  MemAvailable:  7494.9
+  AnonPages:     6184.6   # real process memory
+  Cached:        6826.6   # reclaimable
+  SReclaimable:  504.2   # reclaimable (slab)
+  Buffers:       440.5
+  Shmem:         1114.0   # shared (GPU/libs)
+  Slab:          822.2
+  PageTables:    90.7
+  SwapTotal/Free:9060.0 / 8824.7
+  zram:          size=0MB data=0MB
+
+PRESSURE (PSI avg10 %)
+  cpu some=6.14   mem some=0.00 full=0.00   io some=0.18 full=0.00
+
+ACTIVITY over 3s
+  idle:          50.58%
+  interrupts/s:  16316.3
+  ctxt-switch/s: 40008.3
+  loadavg:       3.56 3.06 2.65
+
+UNITS
+  services running: 37   timers: 17   listening sockets: 5
+
+TOP PROCESSES BY PSS
+    1005.0 MB  68436    opencode
+     916.4 MB  108567   opencode
+     621.7 MB  24496    chrome
+     464.1 MB  18083    chrome
+     357.6 MB  49342    chrome
+     238.7 MB  67892    nautilus
+     225.3 MB  7903     gnome-shell
+     170.4 MB  110902   chrome
+     132.3 MB  5393     meshery
+     109.3 MB  106149   chrome
+     106.8 MB  8463     xdg-desktop-por
+     101.1 MB  18137    chrome
+      77.6 MB  24505    chrome
+      77.1 MB  110856   chrome
+      73.6 MB  58015    chrome
+
+BOOT
+  Startup finished in 20.617s (firmware) + 9.895s (loader) + 2.923s (kernel) + 13.184s (userspace) = 46.620s 
+  top blame:
+    5.763s NetworkManager-wait-online.service
+    4.774s fwupd.service
+    4.774s ua-timer.service
+    4.308s systemd-suspend.service
+    3.547s plymouth-quit-wait.service
+    1.997s vboxdrv.service
+    1.856s docker.service
+    1.677s NetworkManager.service
+    1.356s systemd-rfkill.service
+    1.243s snapd.seeded.service
+
+KERNEL CONFIG
+  CONFIG_HZ=1000
+  CONFIG_MEMCG=y
+  CONFIG_NO_HZ_COMMON=y
+  CONFIG_NO_HZ_FULL=y
+  CONFIG_NO_HZ=y
+  CONFIG_PREEMPT_BUILD=y
+  CONFIG_PREEMPT_COUNT=y
+  CONFIG_PREEMPT_DYNAMIC=y
+  CONFIG_PREEMPTION=y
+  CONFIG_PREEMPT_LAZY=y
+  CONFIG_PREEMPT_NOTIFIERS=y
+  CONFIG_PREEMPT_RCU=y
+  CONFIG_PSI=y
+  CONFIG_SCHED_AUTOGROUP=y
+  CONFIG_SCHED_CORE=y
+  CONFIG_X86_INTEL_PSTATE=y
+  CONFIG_ZRAM=m
+  CONFIG_ZSWAP=y

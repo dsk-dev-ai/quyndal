@@ -1,0 +1,9 @@
+#!/bin/sh
+# Quyndal: default target + enable only the essential services.
+set -e
+systemctl set-default graphical.target || true
+for u in nftables.service lightdm.service NetworkManager.service \
+         systemd-timesyncd.service quyndal-firstboot.service ; do
+  systemctl enable "$u" >/dev/null 2>&1 || true
+done
+exit 0

@@ -33,6 +33,8 @@ advice; a formal class 9/42 clearance search is still advised before launch.
 | [`matrix/component-matrix.csv`](matrix/component-matrix.csv) | Machine-readable version of the matrix | In progress |
 | [`docs/02-build-plan.md`](docs/02-build-plan.md) | Phase 2 bootable-prototype build plan | Draft |
 | [`docs/03-naming-decision.md`](docs/03-naming-decision.md) | Naming provenance: candidate audit & rationale | Final |
+| [`docs/04-performance-philosophy.md`](docs/04-performance-philosophy.md) | Core performance doctrine (lean, bottleneck-driven) | Canonical |
+| [`docs/05-vision-alignment-proposals.md`](docs/05-vision-alignment-proposals.md) | Gap analysis + architecture/implementation proposals | Proposal |
 
 ## Roadmap (from spec §8)
 
@@ -61,7 +63,9 @@ exp_os/
 │   ├── 00-spec-v0.1.md
 │   ├── 01-component-validation-matrix.md
 │   ├── 02-build-plan.md
-│   └── 03-naming-decision.md
+│   ├── 03-naming-decision.md
+│   ├── 04-performance-philosophy.md
+│   └── 05-vision-alignment-proposals.md
 ├── matrix/
 │   └── component-matrix.csv
 └── scripts/            # validation/build helpers (added as work begins)

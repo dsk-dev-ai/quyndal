@@ -1,0 +1,10 @@
+#!/bin/sh
+# Quyndal: enable compressed-RAM swap to cut swap I/O and memory pressure.
+# zram-generator auto-activates from this config at boot (no manual enable).
+set -e
+cat > /etc/systemd/zram-generator.conf <<'EOF'
+[zram0]
+zram-size = min(ram / 2, 4096)
+compression-algorithm = zstd
+EOF
+exit 0

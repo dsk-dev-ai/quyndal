@@ -1,0 +1,36 @@
+#!/bin/sh
+# Quyndal: mask non-essential services to cut background wakeups and working set.
+# Each unit below is non-essential for desktop/gaming/AI. Masking is reversible
+# (`systemctl unmask <unit>`) so a workload profile can opt back in if required.
+set -e
+mask() { systemctl mask "$1" >/dev/null 2>&1 || true; }
+
+# Printing (not needed for the target workloads)
+mask cups.service
+mask cups.socket
+mask cups-browsed.service
+
+# Network discovery / mDNS (attack surface + wakeups)
+mask avahi-daemon.service
+mask avahi-daemon.socket
+
+# Modem / mobile broadband
+mask ModemManager.service
+
+# Crash/diagnostic and logging daemons (journald already logs)
+mask kerneloops.service
+mask rsyslog.service
+
+# Misc always-on helpers not required for the desktop
+mask switcheroo-control.service
+mask colord.service
+mask bolt.service
+mask rtkit-daemon.service
+
+# Bluetooth: stack stays installed, daemon off by default
+mask bluetooth.service
+
+# Classic boot-time stall; Quyndal does not gate boot on "online"
+mask NetworkManager-wait-online.service
+
+exit 0

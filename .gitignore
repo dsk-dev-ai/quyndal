@@ -1,18 +1,18 @@
 # Build / ISO output
-/build/
 /out/
 /iso/
 *.iso
 *.img
 *.squashfs
 
-# Debian live-build work dirs
-/config/
-auto/
-binary/
-cache/
-chroot/
-live-build/
+# Debian live-build generated dirs (scoped to the build tree; configs are kept)
+/quyndal-build/binary/
+/quyndal-build/cache/
+/quyndal-build/chroot/
+/quyndal-build/.build/
+/quyndal-build/*.iso
+/quyndal-build/*.img
+/quyndal-build/*.squashfs
 
 # Local caches & temp
 .cache/
